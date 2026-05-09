@@ -1,0 +1,36 @@
+<div class="container" >
+    <h1>User Management</h1>
+    <button routerLink="/users/add">Add User</button>
+
+    <table border="1" cellspacing="0" cellpadding="5" class="user-table" style="background-color: #f2f2f2;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>DOB</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead> </table>
+        <cdk-virtual-scroll-viewport itemSize="50" style="height:750px; width:100%" [minBufferPx]="150" [maxBufferPx]="300">
+            <table border="1" cellspacing="0" cellpadding="5" class="user-table" style="background-color: #fefefe;">
+                <tbody>
+                    <tr *cdkVirtualFor="let user of users">
+                        <td>{{user.id}}</td>
+                        <td>{{user.name}}</td>
+                        <td>{{user.dob}}</td>
+                        <td>{{user.email}}</td>
+                        <td>{{user.phone}}</td>
+                        <td>{{user.salary | currency:'INR':'symbol':'1.0-0'}}</td>
+                        <td>
+                            <button class = "save-btn" [routerLink]="['/users/edit', user.id]">Edit</button>
+                            <button class="cancel-btn"(click)="deleteUser(user.id)">Delete</button> <!-- Add delete -->
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </cdk-virtual-scroll-viewport>
+    <!-- </table> -->
+</div>

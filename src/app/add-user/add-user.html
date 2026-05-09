@@ -1,0 +1,55 @@
+<div class="form-asWhole">
+    <form #userForm = "ngForm" class="form" (ngSubmit)="submitForm()">
+
+        <h2 class="form-title">Add User</h2>
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" name="name" [(ngModel)]="name" required #nameRef="ngModel" placeHolder="Enter Name">
+            @if(nameRef.invalid && nameRef.touched) {
+            <small class="error">Name is required</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="dob">DOB</label>
+            <input type="date" name="dob" [(ngModel)]="dob" required #dobRef="ngModel">
+            @if(dobRef.invalid && dobRef.touched) {
+            <small class="error">DOB is required</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" [(ngModel)]="email" required email #emailRef="ngModel" placeholder="Enter email">
+            @if(emailRef.invalid && emailRef.touched) {
+            <small class="error">Email is required</small>
+            }
+        </div>
+
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" name="phone" [(ngModel)]="phone" required pattern="^[0-9]{10}$" #phoneRef="ngModel"
+                placeholder="Enter phone number">
+            @if(phoneRef.invalid && phoneRef.touched) {
+            <small class="error">Phone number is required and must be of 10 digits</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="salary">Salary</label>
+            <input type="number" name="salary" [(ngModel)]="salary" required min="0" #salaryRef="ngModel"
+                placeholder="Enter your Salary">
+            @if(salaryRef.invalid && salaryRef.touched) {
+            <small class="error">Salary must be a valid number</small>
+            }
+        </div>
+
+        <div class="form-buttons">
+            <button class="save-btn" type="submit" [disabled]="userForm.invalid">Add User</button>
+            <button class="cancel-btn" type="cancel" routerLink="/users">Cancel</button>
+        </div>
+
+    </form>
+</div>
